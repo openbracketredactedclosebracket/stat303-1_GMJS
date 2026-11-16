@@ -4,7 +4,7 @@ Final Project for STAT 303-1 (Fall 2026)
 
 ## Folder organization
 
-stat303-1_GMJS
+**stat303-1_GMJS**
 
 	.venv
 
@@ -43,3 +43,5 @@ stat303-1_GMJS
 	shared_data
 
 	README.md
+
+	requirements.txt
