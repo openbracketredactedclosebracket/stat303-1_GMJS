@@ -6,11 +6,17 @@ Final Project for STAT 303-1 (Fall 2026)
 
 **stat303-1_GMJS**
 
+	.gitignore
+
+		Boundaries
+
+		Population
+
 	.venv
 
 	member_1
 
-		data 
+		data
 
 			data.csv
 
@@ -18,7 +24,7 @@ Final Project for STAT 303-1 (Fall 2026)
 
 	member_2
 
-		data 
+		data
 
 			data.csv
 
