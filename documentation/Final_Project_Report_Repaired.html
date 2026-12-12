@@ -2176,7 +2176,10 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#problem-statement" id="toc-problem-statement" class="nav-link active" data-scroll-target="#problem-statement"><span class="header-section-number">0.1</span> Problem statement</a></li>
   <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources"><span class="header-section-number">0.2</span> Data sources</a></li>
-  <li><a href="#data-quality-check-cleaning-preparation" id="toc-data-quality-check-cleaning-preparation" class="nav-link" data-scroll-target="#data-quality-check-cleaning-preparation"><span class="header-section-number">0.3</span> Data quality check / cleaning / preparation</a></li>
+  <li><a href="#data-quality-check-cleaning-preparation" id="toc-data-quality-check-cleaning-preparation" class="nav-link" data-scroll-target="#data-quality-check-cleaning-preparation"><span class="header-section-number">0.3</span> Data quality check / cleaning / preparation</a>
+  <ul>
+  <li><a href="#community-level-ridership-and-population-summary" id="toc-community-level-ridership-and-population-summary" class="nav-link" data-scroll-target="#community-level-ridership-and-population-summary"><span class="header-section-number">0.3.1</span> Community-Level Ridership and Population Summary</a></li>
+  </ul></li>
   <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis"><span class="header-section-number">0.4</span> Exploratory Data Analysis</a>
   <ul>
   <li><a href="#analysis-1" id="toc-analysis-1" class="nav-link" data-scroll-target="#analysis-1"><span class="header-section-number">0.4.1</span> Analysis 1</a></li>
@@ -2325,7 +2328,190 @@ vertical-align: -.125em;
 </table>
 <p><strong>Question 2 (Max):</strong><br>
 Divvy Ride Data:</p>
-<p>Numeric: | Variable |Data Type |Count | mean | std | min | 25% | 50% | 75% | max | missing | | ——– | ——– | ——– | ——– | ——– | ——– | ——– | ——– | ——– | ——– | ——– | |started_at|DateTime64|5552994|2025-07-20 19:14:43.275296| n/a |2024-12-31 18:54:41.803000|2025-05-28 10:29:04.356000|2025-07-26 17:08:24.505500|2025-09-21 05:27:23.878250|2025-12-31 23:53:24.274000| 0 | |start_lat |float64 |5552994 | 41.904 | 0.044 | 41.649 | 41.882 | 41.899 | 41.930 | 42.070 | 0 | | start_lng| float64 | 5552994 |-87.646 | 0.027 | -87.890 | -87.660 | -87.642 | -87.630 | -87.520 | 0 | |divvy_rides| float64 | 921 | 5922.928 | 18281.194| 0 | 73 | 243 | 1757 |165309 | 0 | |cta_rides | float64 | 921 |120700.860|292142.902| 0 | 0 | 29309 | 126040 | 2693312 | 0 | |Total Population| int64 | 921 |34489.430 | 22309.948| 2186 | 18629 | 29052 | 46276 | 100278 | 0 | |divvy_weighted| float64 | 921 | 1113.289 | 2911.424 | 0 | 32.690 | 86.360 |574.690 | 24838.570| 0 | |CTA_weighted| float64 | 921 | 36867.006| 91754.180| 0 | 0 | 11262.090| 36234.670|703508.520| 0 | |CTA-divvy_ratio| float64 | 920 | 314.114 | 1513.773| 0 | 0 | 9.695 | 122.278 | 31508.290| 1 |</p>
+<p>Numeric: ### Divvy Ride Data: Raw Data Summary</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Data Type</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Std</th>
+<th style="text-align: right;">Min</th>
+<th style="text-align: right;">25%</th>
+<th style="text-align: right;">50%</th>
+<th style="text-align: right;">75%</th>
+<th style="text-align: right;">Max</th>
+<th style="text-align: right;">Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>started_at</td>
+<td>DateTime64</td>
+<td style="text-align: right;">5552994</td>
+<td style="text-align: right;">2025-07-20…</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">2024-12-31…</td>
+<td style="text-align: right;">2025-05-28…</td>
+<td style="text-align: right;">2025-07-26…</td>
+<td style="text-align: right;">2025-09-2…</td>
+<td style="text-align: right;">2025-12-31…</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>start_lat</td>
+<td>float64</td>
+<td style="text-align: right;">5552994</td>
+<td style="text-align: right;">41.904</td>
+<td style="text-align: right;">0.044</td>
+<td style="text-align: right;">41.649</td>
+<td style="text-align: right;">41.882</td>
+<td style="text-align: right;">41.899</td>
+<td style="text-align: right;">41.930</td>
+<td style="text-align: right;">42.070</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>start_lng</td>
+<td>float64</td>
+<td style="text-align: right;">5552994</td>
+<td style="text-align: right;">-87.646</td>
+<td style="text-align: right;">0.027</td>
+<td style="text-align: right;">-87.890</td>
+<td style="text-align: right;">-87.660</td>
+<td style="text-align: right;">-87.642</td>
+<td style="text-align: right;">-87.630</td>
+<td style="text-align: right;">-87.520</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<section id="community-level-ridership-and-population-summary" class="level3" data-number="0.3.1">
+<h3 data-number="0.3.1" class="anchored" data-anchor-id="community-level-ridership-and-population-summary"><span class="header-section-number">0.3.1</span> Community-Level Ridership and Population Summary</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Data Type</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Std</th>
+<th style="text-align: right;">Min</th>
+<th style="text-align: right;">25%</th>
+<th style="text-align: right;">50%</th>
+<th style="text-align: right;">75%</th>
+<th style="text-align: right;">Max</th>
+<th style="text-align: right;">Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>divvy_rides</td>
+<td>float64</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">5922.928</td>
+<td style="text-align: right;">18281.194</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">1757</td>
+<td style="text-align: right;">165309</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>cta_rides</td>
+<td>float64</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">120700.860</td>
+<td style="text-align: right;">292142.902</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">29309</td>
+<td style="text-align: right;">126040</td>
+<td style="text-align: right;">2693312</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Total Population</td>
+<td>int64</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">34489.430</td>
+<td style="text-align: right;">22309.948</td>
+<td style="text-align: right;">2186</td>
+<td style="text-align: right;">18629</td>
+<td style="text-align: right;">29052</td>
+<td style="text-align: right;">46276</td>
+<td style="text-align: right;">100278</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>divvy_weighted</td>
+<td>float64</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">1113.289</td>
+<td style="text-align: right;">2911.424</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32.690</td>
+<td style="text-align: right;">86.360</td>
+<td style="text-align: right;">574.690</td>
+<td style="text-align: right;">24838.570</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>CTA_weighted</td>
+<td>float64</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">36867.006</td>
+<td style="text-align: right;">91754.180</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11262.090</td>
+<td style="text-align: right;">36234.670</td>
+<td style="text-align: right;">703508.520</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>CTA-divvy_ratio</td>
+<td>float64</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">314.114</td>
+<td style="text-align: right;">1513.773</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9.695</td>
+<td style="text-align: right;">122.278</td>
+<td style="text-align: right;">31508.290</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 <p>Categorical:<br>
 rideable_type | 2 categories | electric 3604953 | classic 1948041 | total count 5552994 |<br>
 member_casual | 2 categories | member 3553497 | casual 1999497 | total count 5552994 |<br>
@@ -2487,9 +2673,209 @@ Variables:</p>
 <p>Changes made:<br>
 I changed this data substantially, which is why they are all the same count and there are no missing values. They are all grouped into Chicago community areas (which there are 77 of), and none of the variables had completely missing values for any community area. I filtered all of the data to 2025, cleaned longitude and latitude (these were not directly analyzed but were used to group data into community areas), and removed rows that had missing bike crashes. The bike_lanes dataframe had no missing values in the columns I was interested in, so the variables I created out of that dataframe (bottom 4) did not need prep beforehand.</p>
 <p><strong>Question 4 (Simsi)</strong></p>
-<p><strong>Continuous Variables</strong> | <strong>Variable</strong> | <strong>Data Type</strong> | <strong>count</strong> | <strong>mean</strong> | <strong>std</strong> | <strong>min</strong> | <strong>25%</strong> | <strong>50%</strong> | <strong>75%</strong> | <strong>max</strong> | <strong>Missing</strong> | | ——– | :———: | :—–: | :—-: | :—: | :—: | :—: | :—: | :—: | :—: | :——-: | | <code>Total Population</code> | int64 | 77 | 34384.69 | 22483.60 | 2186 | 18629 | 29052 | 46276 | 100278 | 0 | | <code>community_highest_race_counts</code> | int64 | 77 | 24056.91 | 15925 | 1850 | 11691 | 21496 | 30407 | 73602 | 0 | | <code>rides_counts</code> | int64 | 77 | 70844.38 | 191726.66 | 49 | 1137 | 3953 | 28737 | 1131251 | 0 | | <code>median_income</code> | int64 | 77 | 76728.57 | 31574.03 | 17399 | 55452 | 71436 | 93802 | 161084 | 0 | | <code>shape_area_sq_mi</code> | float64 | 77 | 3.00 | 1.97 | 0.61 | 1.79 | 2.86 | 3.55 | 13.34 | 0 | | <code>pop_density</code> | float64 | 77 | 12574.82 | 6678.31 | 1220.70 | 7913.56 | 114988.41 | 15768.95 | 33317.34 | 0 | | <code>rides_pop_den</code> | float64 | 77 | 3.64 | 9.29 | 0.013 | 0.15 | 0.37 | 1.57 | 56.60 | 0 | | <code>log_rides_pop_den</code> | float64 | 77 | 0.75 | 1.00 | 0.01 | 0.14 | 0.32 | 0.94 | 4.05 | 0 |</p>
-<p><strong>Categorical Variables</strong> | <strong>Variable</strong> | <strong>Unique Count</strong> | <strong>Missing</strong> | <strong>Distribution</strong> | | ——– | :———: | :—–: | —- | | <code>Community Area</code> | 77 | 0 | in main merged table (<code>chi_acs</code>), each community area has a frequency of 1 as they only have 1 row each with no duplicates, but continuous variable table above shows different variables for each community area| | <code>community_highest_race</code> | 4 | 0 | White: 31, Black or African American: 28, Hispanic or Latino: 17, Asian: 1 | | <code>hour</code> | 24 | 0 | range is 0 (midnight) until 23 (11pm) -&gt; <strong>top 5:</strong> 17: 563697, 16: 501476, 18: 450430, 15: 382915, 8: 323665 | | <code>day_of_week</code>| 7 | 0 | Saturday: 846809, Friday: 834327, Thursday: 820309, Tuesday: 776214, Wednesday: 759197, Monday: 718525, Sunday: 699636 | | <code>income_ranks</code> | 3 | 0 | High Income: 4650187, Middle Income: 664496, Low Income: 140334 | | <code>race_tier</code> | 2 | 0 | Predominantly White: 5187352, Communities of Color: 267665 |</p>
-<p><strong>Data Preparation:</strong> - formatted all community area names to be titled (and removed any extra characters) for easy and clean merging - converted times to datetime and then extracted the hour - converted all non-numeric columns (that should be integers) to numeric columns -&gt; they were seen as strings because of the commas or $ sign, so i removed them - dropped columns that weren’t needed for my analysis (e.g. duplicate community name columns, ages, gender, pre-separated income levels as i imported a different dataset for an aggregated version) - created many of my own variables, such as <code>community_highest_race_counts</code>, which grouped each individual race column, found the dominant population in each community, and then kept that count in its column, or <code>rides_counts</code> which grouped the rides by community area - more created variables include <code>shape_area_sq_mi</code>, <code>pop_density</code>, <code>rides_pop_den</code>, <code>log_rides_pop_den</code> -&gt; all shown in my code file</p>
+<p><strong>Continuous Variables</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 9%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Variable</strong></th>
+<th style="text-align: center;"><strong>Data Type</strong></th>
+<th style="text-align: center;"><strong>count</strong></th>
+<th style="text-align: center;"><strong>mean</strong></th>
+<th style="text-align: center;"><strong>std</strong></th>
+<th style="text-align: center;"><strong>min</strong></th>
+<th style="text-align: center;"><strong>25%</strong></th>
+<th style="text-align: center;"><strong>50%</strong></th>
+<th style="text-align: center;"><strong>75%</strong></th>
+<th style="text-align: center;"><strong>max</strong></th>
+<th style="text-align: center;"><strong>Missing</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Total Population</code></td>
+<td style="text-align: center;">int64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">34384.69</td>
+<td style="text-align: center;">22483.60</td>
+<td style="text-align: center;">2186</td>
+<td style="text-align: center;">18629</td>
+<td style="text-align: center;">29052</td>
+<td style="text-align: center;">46276</td>
+<td style="text-align: center;">100278</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td><code>community_highest_race_counts</code></td>
+<td style="text-align: center;">int64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">24056.91</td>
+<td style="text-align: center;">15925</td>
+<td style="text-align: center;">1850</td>
+<td style="text-align: center;">11691</td>
+<td style="text-align: center;">21496</td>
+<td style="text-align: center;">30407</td>
+<td style="text-align: center;">73602</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td><code>rides_counts</code></td>
+<td style="text-align: center;">int64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">70844.38</td>
+<td style="text-align: center;">191726.66</td>
+<td style="text-align: center;">49</td>
+<td style="text-align: center;">1137</td>
+<td style="text-align: center;">3953</td>
+<td style="text-align: center;">28737</td>
+<td style="text-align: center;">1131251</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td><code>median_income</code></td>
+<td style="text-align: center;">int64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">76728.57</td>
+<td style="text-align: center;">31574.03</td>
+<td style="text-align: center;">17399</td>
+<td style="text-align: center;">55452</td>
+<td style="text-align: center;">71436</td>
+<td style="text-align: center;">93802</td>
+<td style="text-align: center;">161084</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td><code>shape_area_sq_mi</code></td>
+<td style="text-align: center;">float64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">1.97</td>
+<td style="text-align: center;">0.61</td>
+<td style="text-align: center;">1.79</td>
+<td style="text-align: center;">2.86</td>
+<td style="text-align: center;">3.55</td>
+<td style="text-align: center;">13.34</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td><code>pop_density</code></td>
+<td style="text-align: center;">float64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">12574.82</td>
+<td style="text-align: center;">6678.31</td>
+<td style="text-align: center;">1220.70</td>
+<td style="text-align: center;">7913.56</td>
+<td style="text-align: center;">11498.41</td>
+<td style="text-align: center;">15768.95</td>
+<td style="text-align: center;">33317.34</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td><code>rides_pop_den</code></td>
+<td style="text-align: center;">float64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">3.64</td>
+<td style="text-align: center;">9.29</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;">0.37</td>
+<td style="text-align: center;">1.57</td>
+<td style="text-align: center;">56.60</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td><code>log_rides_pop_den</code></td>
+<td style="text-align: center;">float64</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.14</td>
+<td style="text-align: center;">0.32</td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;">4.05</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Categorical Variables</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 36%">
+<col style="width: 23%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Variable</strong></th>
+<th style="text-align: center;"><strong>Unique Count</strong></th>
+<th style="text-align: center;"><strong>Missing</strong></th>
+<th><strong>Distribution</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Community Area</code></td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">0</td>
+<td>in main merged table (<code>chi_acs</code>), each community area has a frequency of 1 as they only have 1 row each with no duplicates, but continuous variable table above shows different variables for each community area</td>
+</tr>
+<tr class="even">
+<td><code>community_highest_race</code></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td>White: 31, Black or African American: 28, Hispanic or Latino: 17, Asian: 1</td>
+</tr>
+<tr class="odd">
+<td><code>hour</code></td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">0</td>
+<td>range is 0 (midnight) until 23 (11pm) -&gt; <strong>top 5:</strong> 17: 563697, 16: 501476, 18: 450430, 15: 382915, 8: 323665</td>
+</tr>
+<tr class="even">
+<td><code>day_of_week</code></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0</td>
+<td>Saturday: 846809, Friday: 834327, Thursday: 820309, Tuesday: 776214, Wednesday: 759197, Monday: 718525, Sunday: 699636</td>
+</tr>
+<tr class="odd">
+<td><code>income_ranks</code></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td>High Income: 4650187, Middle Income: 664496, Low Income: 140334</td>
+</tr>
+<tr class="even">
+<td><code>race_tier</code></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td>Predominantly White: 5187352, Communities of Color: 267665</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Data Preparation:</strong> - formatted all community area names to be titled (and removed any extra characters) for easy and clean merging</p>
+<ul>
+<li><p>converted times to datetime and then extracted the hour</p></li>
+<li><p>converted all non-numeric columns (that should be integers) to numeric columns -&gt; they were seen as strings because of the commas or $ sign, so i removed them</p></li>
+<li><p>dropped columns that weren’t needed for my analysis (e.g. duplicate community name columns, ages, gender, pre-separated income levels as i imported a different dataset for an aggregated version)</p></li>
+<li><p>created many of my own variables, such as <code>community_highest_race_counts</code>, which grouped each individual race column, found the dominant population in each community, and then kept that count in its column, or <code>rides_counts</code> which grouped the rides by community area</p>
+<ul>
+<li>more created variables include <code>shape_area_sq_mi</code>, <code>pop_density</code>, <code>rides_pop_den</code>, <code>log_rides_pop_den</code> -&gt; all shown in my code file</li>
+</ul></li>
+</ul>
+</section>
 </section>
 <section id="exploratory-data-analysis" class="level2" data-number="0.4">
 <h2 data-number="0.4" class="anchored" data-anchor-id="exploratory-data-analysis"><span class="header-section-number">0.4</span> Exploratory Data Analysis</h2>
